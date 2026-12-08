@@ -1,0 +1,23 @@
+name: Bad CI/CD Pipeline
+
+on: [push]
+
+# Bad practice 1: секреты и пароли захардкожены в открытом виде
+env:
+  DOCKER_USER: "myuser"
+  DOCKER_PASSWORD: "SuperSecretPassword123"
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      # Bad practice 2: незафиксированная версия экшена (@main вместо @v4)
+      - uses: actions/checkout@main
+
+      # Bad practice 3: нет стадий проверки кода (lint / test) и нет security-скана (Trivy)
+      # Bad practice 4: нет кеширования Docker-слоёв и тег только :latest
+      - name: Build and push without checks
+        run: |
+          echo "${{ env.DOCKER_PASSWORD }}" | docker login -u "${{ env.DOCKER_USER }}" --password-stdin
+          docker build -t myapp:latest ./lab_2/backend
+          docker push myapp:latest
