@@ -14,10 +14,10 @@ aka
 ##  Навигация 
 
 
- - [Лабораторная 0]()
- - [Лабораторная 1]()
- - [Лабораторная 2]()
- - [Лабораторная 3]()
+ - [Лабораторная 0](https://github.com/pAlexLeonidovich/clouds_Biba_and_Biba_team/tree/main/lab_0)
+ - [Лабораторная 1](https://github.com/pAlexLeonidovich/clouds_Biba_and_Biba_team/tree/main/lab_1)
+ - [Лабораторная 2](https://github.com/pAlexLeonidovich/clouds_Biba_and_Biba_team/tree/main/lab_2)
+ - [Лабораторная 3](https://github.com/pAlexLeonidovich/clouds_Biba_and_Biba_team/tree/main/lab_3)
 
 ##  О важном 
 
