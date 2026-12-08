@@ -1,7 +1,7 @@
 #!/bin/bash
 
 echo "=== 1. Редирект HTTP (80) -> HTTPS (443) ==="
-curl -I -s http://steam.local | head -n 6
+curl -I -s http://steam.local | head -n 9
 
 echo -e "\n=== 2. Балансировка /api/health (чередование backend-1 и backend-2) ==="
 for i in 1 2 3 4; do
