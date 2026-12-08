@@ -29,10 +29,12 @@ jobs:
           pip install -r lab_2/backend/requirements.txt pytest httpx ruff
 
       - name: Run Ruff linter
-        run: ruff check lab_2/backend
+        run: ruff check lab_2/backend --select E,F,W
 
       - name: Run Pytest
-        run: pytest lab_2/backend -v
+        run: |
+          export PYTHONPATH=$PYTHONPATH:$(pwd)/lab_2/backend
+          pytest lab_2/backend -v
 
   # Стадии 2, 3, 4: Сборка -> Скан безопасности (Trivy) -> Публикация (push)
   build-scan-push:
