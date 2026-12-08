@@ -72,20 +72,24 @@ jobs:
           cache-to: type=gha,mode=max
 
       - name: Trivy scan (full report for table)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: '${{ env.IMAGE_NAME }}:${{ github.sha }}'
-          format: 'table'
-          exit-code: '0'
-          severity: 'CRITICAL,HIGH,MEDIUM,LOW'
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v /tmp/trivy-cache:/root/.cache/ \
+            aquasec/trivy:0.58.1 image \
+            --format table --exit-code 0 \
+            --severity CRITICAL,HIGH,MEDIUM,LOW \
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
       - name: Trivy Security Gate (fail on CRITICAL)
-        uses: aquasecurity/trivy-action@0.28.0
-        with:
-          image-ref: '${{ env.IMAGE_NAME }}:${{ github.sha }}'
-          format: 'table'
-          exit-code: '1'
-          severity: 'CRITICAL'
+        run: |
+          docker run --rm \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v /tmp/trivy-cache:/root/.cache/ \
+            aquasec/trivy:0.58.1 image \
+            --format table --exit-code 1 \
+            --severity CRITICAL \
+            ${{ env.IMAGE_NAME }}:${{ github.sha }} 
 
       - name: Push verified image to GHCR
         uses: docker/build-push-action@v6
