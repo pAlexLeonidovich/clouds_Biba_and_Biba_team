@@ -1,0 +1,55 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: lab2_db
+    environment:
+      POSTGRES_DB: steam_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d steam_db"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    networks:
+      - backend_net
+
+  backend:
+    build: ./backend
+    image: steam-backend:good
+    container_name: lab2_backend
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_NAME: steam_db
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      INSTANCE_ID: docker-backend-1
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend_net
+      - frontend_net
+
+  frontend:
+    image: nginx:1.27-alpine
+    container_name: lab2_frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ../lab_0/frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - frontend_net
+
+volumes:
+  postgres_data:
+
+networks:
+  frontend_net:
+  backend_net:

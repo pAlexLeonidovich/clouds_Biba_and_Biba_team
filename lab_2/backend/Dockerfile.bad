@@ -1,0 +1,16 @@
+FROM python:3.10
+
+WORKDIR /app
+
+# Bad practice 2: установка лишних пакетов без очистки apt-кеша
+RUN apt-get update && apt-get install -y curl vim
+
+# Bad practice 3: копируем весь код ДО установки зависимостей (ломает кеш слоёв)
+COPY . .
+
+# Bad practice 4: сохраняем кеш pip в образе (раздувает размер)
+RUN pip install -r requirements.txt
+
+# Bad practice 5: запуск от root (нет директивы USER) и нет HEALTHCHECK
+
+CMD ["uvicorn", "main:app", "--host", "0.0.0.0", "--port", "8000"]
